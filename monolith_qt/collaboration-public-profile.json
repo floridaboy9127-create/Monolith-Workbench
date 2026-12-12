@@ -1,0 +1,10 @@
+{
+  "kind": "staging",
+  "settings": {
+    "MONOLITH_COLLAB_ORIGIN": "https://monolith-collab-staging-f4eaa09d.monolith-collaboration-staging-tools.workers.dev",
+    "MONOLITH_COLLAB_ISSUER": "https://dev-hwz6u1sqdfdxigtw.us.auth0.com/",
+    "MONOLITH_COLLAB_CLIENT_ID": "bi0kXg7NPXa45dDUfhJLQpgzmCWhLfLf",
+    "MONOLITH_COLLAB_CALLBACK_PORT": "38763",
+    "MONOLITH_COLLAB_CONNECTION": "email"
+  }
+}

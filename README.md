@@ -1,4 +1,4 @@
-# Monolith-Workbench
+
 Monolith Workbench
 
 A genuine what-you-see-is-what-you-get document editor featuring a single paginated canvas with TFM fidelity and LaTeX PDF geometry, bidirectional fidelity meaning the canvas honors LaTeX PDF geometry and the PDF export honors canvas layout.

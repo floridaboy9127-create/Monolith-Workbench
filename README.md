@@ -32,7 +32,7 @@ Clone the repo, install the dependencies and run the app:
     python -m pip install -r requirements.txt
     python -m monolith_qt.app
 
-On Mac or Linux you may need to type python3 instead of python.
+On Linux you may need to type python3 instead of python.
 
 Dictation downloads its speech model the first time you use it, and it is not available on Intel Macs. Importing a LaTeX project as compiled pages does not work when running from source.
 

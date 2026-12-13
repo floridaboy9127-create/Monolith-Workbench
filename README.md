@@ -15,26 +15,52 @@ The app runs on a modular stack with custom PySide6 components, tying together a
 
 What you need
 
-You will need Python 3.14 and a TeX distribution (TeX Live, MiKTeX, or MacTeX) in your PATH. It is tested on 64 bit Windows with MiKTeX.
+Windows or Linux, Python 3.14 and a TeX distribution in your PATH. It has been checked on Windows 11 with MiKTeX and on Ubuntu with TeX Live.
 
-A full TeX Live or MacTeX install already has every LaTeX package the app uses. With MiKTeX or a smaller install, add these: lm, lm-math, amsmath, amsfonts, mathtools, geometry, graphics, xcolor, pgf, eso-pic, zref, ulem, fancybox, hyperref, fontspec, unicode-math, preview, url and natbib.
+Windows setup
 
-If you want to pull text out of scanned PDFs, install Tesseract too.
+Install Python 3.14 and MiKTeX. MiKTeX needs these packages: lm, lm-math, amsmath, amsfonts, mathtools, geometry, graphics, xcolor, pgf, eso-pic, zref, ulem, fancybox, hyperref, fontspec, unicode-math, preview, url, natbib and tex-gyre. You can install any that are missing from MiKTeX Console. If MiKTeX says a package is unknown, run this first:
 
-On Linux you also need libxcb-cursor0. Install libportaudio2 for dictation, Speech Dispatcher for read aloud, and libsecret-tools for saved research API keys.
+    miktex packages update-package-database
 
-Setup
-
-Clone the repo, install the dependencies and run the app:
+Then get the app and run it:
 
     git clone https://github.com/floridaboy9127-create/Monolith-Workbench.git
     cd Monolith-Workbench
-    python -m pip install -r requirements.txt
-    python -m monolith_qt.app
+    py -3.14 -m pip install -r requirements.txt
+    py -3.14 -m monolith_qt.app
 
-On Linux you may need to type python3 instead of python.
+If you do not have Git, use the green Code button to download the ZIP instead.
 
-Dictation downloads its speech model the first time you use it, and it is not available on Intel Macs. Importing a LaTeX project as compiled pages does not work when running from source.
+Linux setup
+
+These commands are for Ubuntu. Install Python 3.14, then the system packages:
+
+    sudo apt install texlive-xetex lmodern tex-gyre texlive-plain-generic libportaudio2 libxcb-cursor0
+
+Then get the app and run it:
+
+    git clone https://github.com/floridaboy9127-create/Monolith-Workbench.git
+    cd Monolith-Workbench
+    python3.14 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+    .venv/bin/python -m monolith_qt.app
+
+If the venv step fails, install python3.14-venv.
+
+Extra fonts
+
+Latin Modern comes with TeX. To use the other fonts in the font menu, install them as system fonts. On Windows, get TeX Gyre from https://ctan.org/pkg/tex-gyre and Computer Modern from https://ctan.org/pkg/cm-unicode. On Ubuntu:
+
+    sudo apt install fonts-texgyre fonts-cmu
+
+STIX Two Text comes from https://github.com/stipub/stixfonts on both systems. The fonts-stix package on Ubuntu is an older version and will not work.
+
+Optional features
+
+To pull text out of scanned PDFs, install Tesseract and make sure it is in your PATH (tesseract-ocr on Ubuntu). On Ubuntu, read aloud also needs speech-dispatcher, and saved research API keys need libsecret-tools.
+
+Dictation downloads its speech model the first time you run the app. Importing a LaTeX project as compiled pages does not work when running from source.
 
 Contributing
 
